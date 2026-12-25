@@ -1,0 +1,22 @@
+{
+ "menue": {
+  "start": 0.12,
+  "ende": 65.6054
+ },
+ "wartezimmer": {
+  "start": 0.12,
+  "ende": 59.6964
+ },
+ "behandlung": {
+  "start": 0.12,
+  "ende": 52.2222
+ },
+ "labor": {
+  "start": 0.12,
+  "ende": 67.6089
+ },
+ "nacht": {
+  "start": 0.12,
+  "ende": 76.921
+ }
+}

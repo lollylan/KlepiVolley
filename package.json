@@ -1,0 +1,1 @@
+{ "name": "klepi-volley", "private": true, "type": "module", "scripts": { "test": "node --test" } }

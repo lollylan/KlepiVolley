@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sicherheitsregel: Die Seite lädt nichts von fremden Servern und sendet nichts dorthin. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
+  <title>Klepi Volley</title>
+  <meta name="description" content="Volleyball in der Hausarztpraxis: Klepi gegen Klepi, allein gegen den Computer, zu zweit oder über zwei Geräte. Läuft im Browser, ohne Installation.">
+  <meta name="theme-color" content="#0b4a4d">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body class="menu">
+  <main id="stage">
+    <canvas id="scene" aria-label="Spielfeld"></canvas>
+
+    <div id="hud">
+      <div class="score left" id="score-0"><span class="who"></span><output class="points">0</output><span class="touches" role="img"></span></div>
+      <div class="fever"><output id="fever">36,6 °C</output><span id="goal"></span></div>
+      <div class="score right" id="score-1"><span class="who"></span><output class="points">0</output><span class="touches" role="img"></span></div>
+      <button id="pause-button" class="round" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+    <div id="arrow" hidden><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 3 29 25H3Z"/></svg></div>
+    <p id="call" role="status"></p>
+    <div id="hints" hidden></div>
+    <div id="pads"></div>
+  </main>
+
+  <section id="form" class="paper" aria-labelledby="title">
+    <div class="clip" aria-hidden="true"></div>
+    <form id="settings">
+      <div class="fields">
+      <h1 id="title">Klepi Volley</h1>
+      <p class="intro">Drei Berührungen, dann muss der Ball übers Fieberthermometer.</p>
+
+      <fieldset class="tabs" id="f-mode"><legend>Wer spielt?</legend></fieldset>
+      <fieldset class="tabs" id="f-level"><legend>Gegner</legend></fieldset>
+      <fieldset class="swatches" id="f-left"><legend>Linker Klepi</legend></fieldset>
+      <fieldset class="swatches" id="f-right"><legend>Rechter Klepi</legend></fieldset>
+      <fieldset class="rooms" id="f-room"><legend>Raum</legend></fieldset>
+      <details>
+        <summary>Ball, Punkte und Tempo</summary>
+        <fieldset class="tabs" id="f-ball"><legend>Ball</legend></fieldset>
+        <fieldset class="tabs" id="f-target"><legend>Spiel bis</legend></fieldset>
+        <fieldset class="tabs" id="f-scoring"><legend>Punkte gibt es</legend></fieldset>
+        <fieldset class="tabs" id="f-tempo"><legend>Tempo</legend></fieldset>
+      </details>
+      <div class="sliders">
+        <label>Musik <input type="range" min="0" max="1" step="0.05" data-volume="music"></label>
+        <label>Geräusche <input type="range" min="0" max="1" step="0.05" data-volume="effects"></label>
+      </div>
+      </div>
+      <div class="foot"><button type="submit" class="go" id="go">Anpfiff</button>
+        <p class="links"><a href="https://www.asklaion.de" target="_blank" rel="noopener">www.asklaion.de</a> <a href="./impressum.html">Impressum und Datenschutz</a></p>
+      </div>
+    </form>
+  </section>
+
+  <dialog id="online" class="paper">
+    <div id="online-body"></div>
+  </dialog>
+
+  <dialog id="sheet" class="paper">
+    <h2 id="sheet-title"></h2>
+    <p id="sheet-text"></p>
+    <div class="buttons">
+      <button type="button" class="go" id="sheet-main"></button>
+      <button type="button" class="plain" id="sheet-restart">Neu beginnen</button>
+      <button type="button" class="plain" id="sheet-menu">Zum Menü</button>
+    </div>
+    <div class="sliders">
+      <label>Musik <input type="range" min="0" max="1" step="0.05" data-volume="music"></label>
+      <label>Geräusche <input type="range" min="0" max="1" step="0.05" data-volume="effects"></label>
+    </div>
+  </dialog>
+
+  <noscript><p class="fatal">Das Spiel braucht JavaScript. Bitte im Browser einschalten. <a href="./impressum.html">Impressum und Datenschutz</a></p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
