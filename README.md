@@ -57,3 +57,7 @@ Prüfen (nur zum Entwickeln, braucht Node): `node --test`
 ## Impressum
 
 Siehe [impressum.html](https://lollylan.github.io/KlepiVolley/impressum.html). Ein Projekt von [Asklaion](https://www.asklaion.de).
+
+## Lizenz
+
+[MIT](LICENSE). Mitgelieferte fremde Teile (Three.js, Schriften) behalten ihre eigenen Lizenzen, siehe [CREDITS.md](CREDITS.md).

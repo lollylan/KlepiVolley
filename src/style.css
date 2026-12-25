@@ -29,14 +29,16 @@ body:not(.menu) #form { display: none; }
 .clip { position: absolute; z-index: 1; left: 50%; top: -1rem; width: 8.5rem; height: 2.3rem; margin-left: -4.25rem; border-radius: .9rem .9rem .35rem .35rem; background: linear-gradient(#eef3f4, #aebcc0 55%, #8c9ca1); box-shadow: 0 .3rem .5rem #04282a55; }
 .clip::after { content: ""; position: absolute; left: 50%; top: .5rem; width: 1rem; height: 1rem; margin-left: -.5rem; border-radius: 50%; background: var(--board); }
 #settings { height: 100%; display: flex; flex-direction: column; border-radius: inherit; }
-.fields { flex: 1; min-height: 0; overflow-y: auto; padding: 1.9rem 1.7rem .4rem; scrollbar-width: thin; scrollbar-color: var(--petrol) transparent; }
+.fields { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 1.9rem 1.7rem .4rem; scrollbar-width: thin; scrollbar-color: var(--petrol) transparent; }
 .foot { padding: .8rem 1.7rem 1.1rem; border-top: 1px solid var(--line); }
 h1 { margin: 0; font-size: 3rem; line-height: 1; font-weight: 800; letter-spacing: -.025em; color: var(--petrol); text-wrap: balance; }
 h2 { margin: 0 0 .3rem; font-size: 2rem; line-height: 1.1; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
 .intro { margin: .35rem 0 1.1rem; font: 400 1.2rem/1.25 "Patrick Hand", cursive; color: var(--soft); }
 fieldset { border: 0; margin: 0 0 .85rem; padding: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: .25rem; font-weight: 700; }
-fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+/* Die unsichtbaren Knöpfe liegen genau unter ihrer Beschriftung. Sonst scrollt der Browser beim Antippen die ganze Seite dorthin. */
+fieldset label { position: relative; }
+fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .tabs .row { display: flex; border: 2px solid var(--ink); border-radius: .5rem; overflow: hidden; }
 .tabs label { flex: 1 1 auto; padding: .38rem .55rem .3rem; text-align: center; line-height: 1.15; cursor: pointer; display: grid; place-items: center; transition: background .18s var(--out); }
 .tabs label + label { border-left: 2px solid var(--ink); }

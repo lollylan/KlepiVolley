@@ -284,7 +284,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 function radios(id, name, list, content = (label) => label) {
   const row = document.createElement('div');
   row.className = 'row';
-  for (const [value, item] of Object.entries(list)) {
+  for (const [value, item] of Object.entries(list).sort((a, b) => a[0] - b[0] || 0)) { // Zahlen aufsteigend, alles andere wie notiert
     const label = document.createElement('label');
     label.innerHTML = `<input type="radio" name="${name}" value="${value}">${content(item, value)}`;
     label.firstChild.checked = settings[name] === value;
